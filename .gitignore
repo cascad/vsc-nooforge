@@ -1,0 +1,4 @@
+# path: vscode-nooforge/.gitignore
+out
+node_modules
+*.vsix

@@ -1,0 +1,104 @@
+{
+  "name": "nooforge",
+  "displayName": "NooForge",
+  "description": "RAG + ingest для вашего бэкенда NooForge.",
+  "version": "0.1.4",
+  "publisher": "your-name-or-org",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "nooforge",
+          "title": "NooForge",
+          "icon": "media/nooforge.svg"
+        }
+      ]
+    },
+    "views": {
+      "nooforge": [
+        {
+          "id": "nooforge.explorer",
+          "name": "Explorer"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "nooforge.explorer",
+        "contents": "# NooForge\\nБыстрые действия:\\n- [Ask RAG…](command:nooforge.ask)\\n- [Ingest Text…](command:nooforge.ingestText)\\n- [Ingest File(s)…](command:nooforge.ingestFile)\\n\\n_Backend URL настраивается в Settings → NooForge._\\n"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nooforge.actions",
+        "title": "NooForge: Actions…",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "nooforge.ask",
+        "title": "NooForge: Ask RAG…"
+      },
+      {
+        "command": "nooforge.ingestText",
+        "title": "NooForge: Ingest Text…"
+      },
+      {
+        "command": "nooforge.ingestFile",
+        "title": "NooForge: Ingest File(s)…"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "nooforge.actions",
+          "when": "view == nooforge.explorer",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "nooforge.ask",
+          "group": "navigation@100"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "NooForge",
+      "properties": {
+        "nooforge.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8090",
+          "description": "Базовый URL бэкенда (без завершающего слэша)."
+        },
+        "nooforge.defaultLimit": {
+          "type": "number",
+          "default": 5,
+          "description": "Лимит результатов для RAG."
+        },
+        "nooforge.defaultLang": {
+          "type": "string",
+          "default": "",
+          "description": "Языковой хинт для ингеста (опц.)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w",
+    "vscode:prepublish": "tsc -p ./",
+    "package": "vsce package",
+    "clean": "rimraf out node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.24",
+    "@types/vscode": "1.95.0",
+    "typescript": "^5.6.3",
+    "@vscode/vsce": "^3.0.0",
+    "rimraf": "^5.0.5"
+  }
+}
